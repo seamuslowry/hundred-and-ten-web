@@ -138,7 +138,7 @@ describe("CompletedRoundView — compact view", () => {
         playerNames={playerNames}
       />,
     );
-    expect(screen.getByText(/Bidder:.*Bob.*@.*20/)).toBeInTheDocument();
+    expect(screen.getByText(/Bidder:.*Bob.*@.*Twenty/)).toBeInTheDocument();
   });
 
   it("shows 'No bids' for COMPLETED_NO_BIDDERS round", () => {

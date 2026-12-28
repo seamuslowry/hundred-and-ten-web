@@ -3,7 +3,10 @@ import { useAuth } from "@/lib/hooks/use-auth";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { searchPlayersThunk, invitePlayer } from "@/store/lobbies/thunks";
 import { selectPlayersByIds } from "@/store/players/selectors";
-import { isConditionError } from "@/lib/redux/condition-error";
+import {
+  isConditionError,
+  messageFromRejection,
+} from "@/lib/redux/condition-error";
 
 interface PlayerSearchProps {
   lobbyId: string;
@@ -17,6 +20,10 @@ export function PlayerSearch({ lobbyId, onInvited }: PlayerSearchProps) {
   const [resultIds, setResultIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [inviting, setInviting] = useState<string | null>(null);
+  // The query whose search came back empty, so the message never shows for
+  // text that has not been searched yet.
+  const [emptyQuery, setEmptyQuery] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   // Sequence counter for in-flight searches. Each new search increments the
   // counter; when a search resolves, it compares its own ID against the latest
@@ -36,6 +43,8 @@ export function PlayerSearch({ lobbyId, onInvited }: PlayerSearchProps) {
     }
     const searchId = ++latestSearchIdRef.current;
     setLoading(true);
+    setEmptyQuery(null);
+    setError(null);
     try {
       const ids = await dispatch(
         searchPlayersThunk({ playerId: user.uid, searchText: query }),
@@ -43,10 +52,12 @@ export function PlayerSearch({ lobbyId, onInvited }: PlayerSearchProps) {
       // Only commit results if this is still the latest search.
       if (searchId === latestSearchIdRef.current) {
         setResultIds(ids);
+        setEmptyQuery(ids.length === 0 ? query : null);
       }
     } catch {
       if (searchId === latestSearchIdRef.current) {
         setResultIds([]);
+        setError("Search failed. Edit the name to try again.");
       }
     } finally {
       // Only clear the loading flag for the latest search; an out-of-order
@@ -66,6 +77,7 @@ export function PlayerSearch({ lobbyId, onInvited }: PlayerSearchProps) {
   async function handleInvite(targetPlayerId: string) {
     if (!user) return;
     setInviting(targetPlayerId);
+    setError(null);
     try {
       await dispatch(
         invitePlayer({
@@ -78,7 +90,7 @@ export function PlayerSearch({ lobbyId, onInvited }: PlayerSearchProps) {
       setResultIds((prev) => prev.filter((id) => id !== targetPlayerId));
     } catch (e) {
       if (isConditionError(e)) return;
-      // error handled by caller via existing pattern
+      setError(messageFromRejection(e, "Failed to send invite"));
     } finally {
       setInviting(null);
     }
@@ -97,6 +109,16 @@ export function PlayerSearch({ lobbyId, onInvited }: PlayerSearchProps) {
       {loading && (
         <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
           Searching...
+        </p>
+      )}
+      {!loading && emptyQuery === query && (
+        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          No players found.
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+          {error}
         </p>
       )}
       {results.length > 0 && (

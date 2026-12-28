@@ -667,6 +667,30 @@ describe("LobbyDetail", () => {
     expect(mockSearchPlayers).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["No players found.", () => mockSearchPlayers.mockResolvedValue([])],
+    [
+      "Search failed. Edit the name to try again.",
+      () => mockSearchPlayers.mockRejectedValue(new Error("boom")),
+    ],
+  ])("PlayerSearch: shows %s", async (message, arrange) => {
+    mockGetLobby.mockResolvedValue(lobbyAsOrganizer);
+    mockGetLobbyPlayers.mockResolvedValue(lobbyPlayersAsOrganizer);
+    arrange();
+
+    renderWithStore(<LobbyDetail />);
+
+    const input = await screen.findByPlaceholderText(
+      "Search players to invite...",
+    );
+    fireEvent.change(input, { target: { value: "zed" } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+  });
+
   // ─── 13. PlayerSearch cache update populates member list name ──────────
 
   it("inviting a searched player surfaces the cached name in the member list", async () => {

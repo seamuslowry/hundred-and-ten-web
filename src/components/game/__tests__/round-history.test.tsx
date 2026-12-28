@@ -129,7 +129,7 @@ describe("RoundHistory", () => {
     );
     expect(screen.getByText("Round 1")).toBeInTheDocument();
     expect(screen.getByText(/Dealer:.*Alice/)).toBeInTheDocument();
-    expect(screen.getByText(/Bidder:.*Bob.*@.*20/)).toBeInTheDocument();
+    expect(screen.getByText(/Bidder:.*Bob.*@.*Twenty/)).toBeInTheDocument();
   });
 
   it("shows Completed Rounds header", () => {

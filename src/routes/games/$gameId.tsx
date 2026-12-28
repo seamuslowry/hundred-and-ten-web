@@ -128,7 +128,7 @@ function GameContent() {
       </Link>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold dark:text-gray-100">
-          Game {gameId.slice(0, 8)}
+          {game?.name ?? `Game ${gameId.slice(0, 8)}`}
         </h1>
         {canLeave && (
           <LeaveGameButton
@@ -148,12 +148,15 @@ function GameContent() {
         </p>
       )}
       <div className="flex flex-col gap-4">
-        <ScoreBoard
-          players={game?.players ?? []}
-          scores={game?.scores ?? {}}
-          currentPlayerId={playerId}
-          playerNames={playerNames}
-        />
+        {/* GameBoard shows the final scores once the game is over. */}
+        {!isCompleted && (
+          <ScoreBoard
+            players={game?.players ?? []}
+            scores={game?.scores ?? {}}
+            currentPlayerId={playerId}
+            playerNames={playerNames}
+          />
+        )}
         <GameBoard
           gameId={gameId}
           activeRound={activeRound}
