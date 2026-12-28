@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { useAuth } from "@/lib/hooks/use-auth";
@@ -49,6 +49,12 @@ function NewLobbyContent() {
 
   return (
     <main className="mx-auto max-w-md p-4">
+      <Link
+        to="/"
+        className="mb-3 inline-flex min-h-[44px] items-center text-sm text-blue-600 hover:underline"
+      >
+        &larr; Home
+      </Link>
       <h1 className="text-2xl font-bold dark:text-gray-100">New Lobby</h1>
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">

@@ -27,10 +27,10 @@ export function Card({ card, selected, disabled, onClick }: CardProps) {
         selected
           ? "border-blue-500 bg-blue-50 ring-2 ring-blue-300 dark:bg-blue-900 dark:ring-blue-700"
           : "border-gray-200 bg-white dark:border-gray-600 dark:bg-gray-800" +
-            (disabled
+            (disabled || !onClick
               ? ""
               : " hover:border-gray-400 dark:hover:border-gray-400")
-      } ${disabled && !selected ? "opacity-50" : "cursor-pointer"}`}
+      } ${onClick ? (disabled && !selected ? "opacity-50" : "cursor-pointer") : ""}`}
       aria-label={`${card.number} of ${card.suit}`}
       aria-pressed={selected}
     >

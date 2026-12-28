@@ -39,7 +39,8 @@ export function TrickHistory({ tricks, playerNames }: TrickHistoryProps) {
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+        aria-expanded={expanded}
+        className="flex min-h-[44px] w-full items-center justify-between text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
       >
         <span>{label}</span>
         <span className="text-xs">{expanded ? "▲" : "▼"}</span>

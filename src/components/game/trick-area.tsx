@@ -61,6 +61,11 @@ export function TrickArea({ tricks, playerNames }: TrickAreaProps) {
               <span className={`text-lg font-bold ${textColor}`}>
                 {cardLabel(play.card)}
               </span>
+              {isWinning && (
+                <span className="text-xs font-medium text-gray-700 dark:text-gray-200">
+                  Winning
+                </span>
+              )}
             </div>
           );
         })}

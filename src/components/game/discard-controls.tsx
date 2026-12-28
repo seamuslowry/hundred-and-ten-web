@@ -42,6 +42,9 @@ export function DiscardControls({
 
   return (
     <div className="space-y-3">
+      <p className="text-sm text-gray-600 dark:text-gray-300">
+        Highlighted cards will be discarded. Tap a card to change.
+      </p>
       <Hand
         cards={cards}
         selectedCards={selected}

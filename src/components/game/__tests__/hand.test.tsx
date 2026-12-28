@@ -24,4 +24,12 @@ describe("Hand", () => {
     expect(row).toHaveClass("flex-wrap");
     expect(container.innerHTML).not.toContain("overflow-x");
   });
+
+  it("only fades cards that are temporarily unplayable", () => {
+    const { rerender } = render(<Hand cards={cards} />);
+    expect(screen.getAllByRole("button")[0]).not.toHaveClass("opacity-50");
+
+    rerender(<Hand cards={cards} selectable disabled onSelect={() => {}} />);
+    expect(screen.getAllByRole("button")[0]).toHaveClass("opacity-50");
+  });
 });

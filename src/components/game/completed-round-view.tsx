@@ -5,6 +5,8 @@ import type {
 } from "@/lib/api/types";
 import { SUIT_SYMBOL, NUMBER_LABEL } from "./card-labels";
 import { BidHistoryPanel } from "./bid-history-panel";
+import { BID_LABEL } from "./bid-labels";
+import type { BidValue } from "@/lib/api/types";
 
 interface CompletedRoundViewProps {
   round: CompletedWithBidderRound | CompletedNoBiddersRound;
@@ -79,7 +81,7 @@ export function CompletedRoundView({
           <span className="text-sm text-gray-500 dark:text-gray-400">
             Bidder:{" "}
             {completedRound.bid
-              ? `${displayName(completedRound.bid.playerId, playerNames)} @ ${completedRound.bid.amount}`
+              ? `${displayName(completedRound.bid.playerId, playerNames)} @ ${BID_LABEL[completedRound.bid.amount as BidValue] ?? completedRound.bid.amount}`
               : "(none)"}
           </span>
         ) : (
